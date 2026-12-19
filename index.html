@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Editing Toolkit</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #10131c;
+      color: #fff;
+      padding: 40px 20px;
+    }
+    main { max-width: 750px; margin: auto; }
+    h1 { font-size: 36px; }
+    .subtitle { color: #aab1c3; }
+    .card {
+      background: #1c2230;
+      padding: 24px;
+      border-radius: 16px;
+      margin-top: 24px;
+    }
+    label { display: block; margin: 15px 0 7px; }
+    input, select, button {
+      width: 100%;
+      padding: 13px;
+      border-radius: 8px;
+      border: 1px solid #41495b;
+      background: #111723;
+      color: white;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 18px;
+      background: #7658ed;
+      border: none;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 18px;
+      color: #a99aff;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Video Editing Toolkit 🎬</h1>
+  <p class="subtitle">Simple tools for video creators.</p>
+
+  <section class="card">
+    <h2>Video File Size Estimator</h2>
+    <label>Video bitrate (Mbps)</label>
+    <input id="bitrate" type="number" value="10" min="0.01" step="any">
+
+    <label>Video duration (minutes)</label>
+    <input id="duration" type="number" value="5" min="0.01" step="any">
+
+    <button onclick="calculate()">Calculate file size</button>
+    <div id="result" aria-live="polite"></div>
+  </section>
+</main>
+
+<script>
+function calculate() {
+  const bitrate = Number(document.getElementById("bitrate").value);
+  const duration = Number(document.getElementById("duration").value);
+  const result = document.getElementById("result");
+
+  if (!Number.isFinite(bitrate) || !Number.isFinite(duration) ||
+      bitrate <= 0 || duration <= 0) {
+    result.textContent = "Please enter valid positive numbers.";
+    return;
+  }
+
+  const sizeMB = bitrate * duration * 60 / 8;
+  result.textContent = "Estimated size: " + sizeMB.toFixed(2) + " MB";
+}
+</script>
+</body>
+</html>
